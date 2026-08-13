@@ -1,29 +1,29 @@
 <template>
   <div class="pt-16">
-    <section class="bg-gradient-to-r from-primary to-primary/80 text-white py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="page-hero">
+      <div class="page-container">
         <h1 class="text-3xl md:text-4xl font-bold mb-4">钓获记录</h1>
         <p class="text-white/80">分享你的渔获，记录精彩瞬间</p>
       </div>
     </section>
 
-    <section class="py-8 bg-white border-b">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="py-6 bg-white border-b border-gray-100">
+      <div class="page-container">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="flex flex-wrap gap-3">
             <button 
               v-for="filter in filters" 
               :key="filter.id"
               @click="activeFilter = filter.id"
-              class="px-4 py-2 rounded-full transition-all duration-200"
+              class="filter-button"
               :class="activeFilter === filter.id 
-                ? 'bg-primary text-white shadow-md' 
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'"
+                ? 'bg-primary text-white shadow-sm' 
+                : 'bg-gray-100 text-gray-600 hover:bg-primary/10 hover:text-primary'"
             >
               {{ filter.name }}
             </button>
           </div>
-          <button class="px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors text-sm font-medium flex items-center space-x-2">
+          <button class="min-h-10 px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors text-sm font-medium flex items-center space-x-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
             </svg>
@@ -33,13 +33,13 @@
       </div>
     </section>
 
-    <section class="py-12 bg-bg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-bg">
+      <div class="page-container">
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           <div 
-            v-for="catchItem in catches" 
+            v-for="catchItem in filteredCatches" 
             :key="catchItem.id"
-            class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 group cursor-pointer"
+            class="surface-card surface-card-hover overflow-hidden group cursor-pointer"
           >
             <div class="relative aspect-square overflow-hidden">
               <img 
@@ -73,14 +73,14 @@
       </div>
     </section>
 
-    <section class="py-12 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-white">
+      <div class="page-container">
         <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">今日热门钓获</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div 
             v-for="(highlight, index) in highlights" 
             :key="index"
-            class="relative rounded-xl overflow-hidden"
+            class="relative rounded-lg overflow-hidden shadow-sm"
             :class="index === 0 ? 'md:col-span-2' : ''"
           >
             <img :src="highlight.image" :alt="highlight.title" class="w-full h-64 object-cover" />
@@ -116,14 +116,14 @@
       </div>
     </section>
 
-    <section class="py-12 bg-bg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-bg">
+      <div class="page-container">
         <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">钓获排行榜</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div 
             v-for="(rank, index) in rankings" 
             :key="index"
-            class="bg-white rounded-xl p-6 text-center"
+            class="surface-card p-6 text-center"
           >
             <div 
               class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center"
@@ -151,7 +151,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 const activeFilter = ref('all')
 
@@ -172,6 +172,7 @@ const catches = [
     date: '2024-01-15',
     author: '路亚小王子',
     location: '千岛湖',
+    fishType: 'bass',
     likes: 256,
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
   },
@@ -182,6 +183,7 @@ const catches = [
     date: '2024-01-15',
     author: '渔乐无穷',
     location: '长江',
+    fishType: 'culter',
     likes: 189,
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
   },
@@ -192,6 +194,7 @@ const catches = [
     date: '2024-01-14',
     author: '山野钓客',
     location: '青龙山水库',
+    fishType: 'mandarin',
     likes: 145,
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
   },
@@ -202,6 +205,7 @@ const catches = [
     date: '2024-01-14',
     author: '夜钓达人',
     location: '太湖',
+    fishType: 'catfish',
     likes: 312,
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
   },
@@ -212,6 +216,7 @@ const catches = [
     date: '2024-01-13',
     author: '钓鱼新手',
     location: '天目湖',
+    fishType: 'culter',
     likes: 98,
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
   },
@@ -222,6 +227,7 @@ const catches = [
     date: '2024-01-13',
     author: '路亚高手',
     location: '鄱阳湖',
+    fishType: 'other',
     likes: 423,
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
   },
@@ -232,6 +238,7 @@ const catches = [
     date: '2024-01-12',
     author: '雷强猎手',
     location: '湿地',
+    fishType: 'other',
     likes: 178,
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
   },
@@ -242,10 +249,19 @@ const catches = [
     date: '2024-01-12',
     author: '溪流玩家',
     location: '小溪',
+    fishType: 'other',
     likes: 134,
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
   }
 ]
+
+const filteredCatches = computed(() => {
+  if (activeFilter.value === 'all') {
+    return catches
+  }
+
+  return catches.filter((catchItem) => catchItem.fishType === activeFilter.value)
+})
 
 const highlights = [
   {

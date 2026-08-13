@@ -1,23 +1,23 @@
 <template>
   <div class="pt-16">
-    <section class="bg-gradient-to-r from-primary to-primary/80 text-white py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="page-hero">
+      <div class="page-container">
         <h1 class="text-3xl md:text-4xl font-bold mb-4">装备指南</h1>
         <p class="text-white/80">从新手到高手，帮你选择最适合的路亚装备</p>
       </div>
     </section>
 
-    <section class="py-8 bg-white border-b">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex overflow-x-auto space-x-4 pb-2">
+    <section class="py-6 bg-white border-b border-gray-100">
+      <div class="page-container">
+        <div class="flex overflow-x-auto gap-3 pb-2">
           <button 
             v-for="category in categories" 
             :key="category.id"
             @click="activeCategory = category.id"
-            class="px-4 py-2 rounded-full whitespace-nowrap transition-all duration-200"
+            class="filter-button"
             :class="activeCategory === category.id 
-              ? 'bg-primary text-white shadow-md' 
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'"
+              ? 'bg-primary text-white shadow-sm' 
+              : 'bg-gray-100 text-gray-600 hover:bg-primary/10 hover:text-primary'"
           >
             {{ category.name }}
           </button>
@@ -25,18 +25,18 @@
       </div>
     </section>
 
-    <section class="py-12 bg-bg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-bg">
+      <div class="page-container">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div 
-            v-for="item in equipmentList" 
+            v-for="item in filteredEquipmentList" 
             :key="item.id"
-            class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300"
+            class="surface-card surface-card-hover overflow-hidden"
           >
             <img :src="item.image" :alt="item.name" class="w-full h-48 object-cover" />
             <div class="p-4">
               <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ item.name }}</h3>
-              <p class="text-gray-500 text-sm mb-3">{{ item.description }}</p>
+              <p class="muted-copy mb-3">{{ item.description }}</p>
               <div class="flex flex-wrap gap-2 mb-3">
                 <span 
                   v-for="tag in item.tags" 
@@ -48,7 +48,7 @@
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-secondary font-semibold">{{ item.price }}</span>
-                <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors text-sm">
+                <button class="primary-action">
                   查看详情
                 </button>
               </div>
@@ -58,14 +58,14 @@
       </div>
     </section>
 
-    <section class="py-12 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-white">
+      <div class="page-container">
         <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">新手套装推荐</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div 
             v-for="set in starterSets" 
             :key="set.id"
-            class="bg-gradient-to-br rounded-xl p-6 text-white relative overflow-hidden"
+            class="bg-gradient-to-br rounded-lg p-6 text-white relative overflow-hidden shadow-sm"
             :class="set.gradient"
           >
             <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
@@ -82,7 +82,7 @@
               </ul>
               <div class="flex items-center justify-between">
                 <span class="text-2xl font-bold">{{ set.price }}</span>
-                <button class="px-4 py-2 bg-white text-primary rounded-lg hover:bg-white/90 transition-colors text-sm font-medium">
+                <button class="min-h-10 px-4 py-2 bg-white text-primary rounded-lg hover:bg-white/90 transition-colors text-sm font-medium">
                   了解更多
                 </button>
               </div>
@@ -92,14 +92,14 @@
       </div>
     </section>
 
-    <section class="py-12 bg-bg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-bg">
+      <div class="page-container">
         <h2 class="text-2xl font-bold text-gray-800 mb-8">选购建议</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div 
             v-for="tip in tips" 
             :key="tip.id"
-            class="bg-white rounded-xl p-6 shadow-sm"
+            class="surface-card p-6"
           >
             <div class="flex items-start space-x-4">
               <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -123,7 +123,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 const activeCategory = ref('all')
 
@@ -142,6 +142,7 @@ const equipmentList = [
     name: '入门级路亚竿套装',
     description: '适合新手的高性价比套装，包含鱼竿、渔轮和基础配件',
     tags: ['新手推荐', '套装'],
+    categoryId: 'rod',
     price: '¥399',
     image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop'
   },
@@ -150,6 +151,7 @@ const equipmentList = [
     name: '水滴轮路亚竿',
     description: '专业级水滴轮配置，适合精准抛投和控鱼',
     tags: ['水滴轮', '专业'],
+    categoryId: 'reel',
     price: '¥699',
     image: 'https://images.unsplash.com/photo-1512058793329-d35425958520?w=800&h=600&fit=crop'
   },
@@ -158,6 +160,7 @@ const equipmentList = [
     name: '纺车轮路亚竿',
     description: '操作简单，适合新手入门和远投',
     tags: ['纺车轮', '新手'],
+    categoryId: 'reel',
     price: '¥459',
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=600&fit=crop'
   },
@@ -166,6 +169,7 @@ const equipmentList = [
     name: 'PE编织线',
     description: '高强度编织线，适合远投和搏大鱼',
     tags: ['PE线', '高强度'],
+    categoryId: 'line',
     price: '¥129',
     image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop'
   },
@@ -174,6 +178,7 @@ const equipmentList = [
     name: '米诺假饵套装',
     description: '多种颜色和尺寸，适合不同水层和鱼种',
     tags: ['硬饵', '套装'],
+    categoryId: 'lure',
     price: '¥89',
     image: 'https://images.unsplash.com/photo-1512058793329-d35425958520?w=800&h=600&fit=crop'
   },
@@ -182,10 +187,19 @@ const equipmentList = [
     name: '软饵套装',
     description: '卷尾蛆、软虫等多种软饵，适合精细钓法',
     tags: ['软饵', '精细'],
+    categoryId: 'lure',
     price: '¥69',
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=600&fit=crop'
   }
 ]
+
+const filteredEquipmentList = computed(() => {
+  if (activeCategory.value === 'all') {
+    return equipmentList
+  }
+
+  return equipmentList.filter((item) => item.categoryId === activeCategory.value)
+})
 
 const starterSets = [
   {

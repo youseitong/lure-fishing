@@ -1,24 +1,24 @@
 <template>
   <div class="pt-16">
-    <section class="bg-gradient-to-r from-primary to-primary/80 text-white py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="page-hero">
+      <div class="page-container">
         <h1 class="text-3xl md:text-4xl font-bold mb-4">钓点分享</h1>
         <p class="text-white/80">发现优质钓点，分享钓鱼体验</p>
       </div>
     </section>
 
-    <section class="py-8 bg-white border-b">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="py-6 bg-white border-b border-gray-100">
+      <div class="page-container">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="flex flex-wrap gap-3">
             <button 
               v-for="filter in filters" 
               :key="filter.id"
               @click="activeFilter = filter.id"
-              class="px-4 py-2 rounded-full transition-all duration-200"
+              class="filter-button"
               :class="activeFilter === filter.id 
-                ? 'bg-primary text-white shadow-md' 
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'"
+                ? 'bg-primary text-white shadow-sm' 
+                : 'bg-gray-100 text-gray-600 hover:bg-primary/10 hover:text-primary'"
             >
               {{ filter.name }}
             </button>
@@ -27,7 +27,7 @@
             <span class="text-sm text-gray-500">排序:</span>
             <select 
               v-model="sortBy"
-              class="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+              class="min-h-10 px-3 py-2 border border-gray-200 rounded-lg text-sm bg-white"
             >
               <option value="newest">最新发布</option>
               <option value="popular">最热门</option>
@@ -38,20 +38,20 @@
       </div>
     </section>
 
-    <section class="py-12 bg-bg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-bg">
+      <div class="page-container">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 space-y-6">
             <div 
-              v-for="spot in spots" 
+              v-for="spot in visibleSpots" 
               :key="spot.id"
-              class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+              class="surface-card surface-card-hover overflow-hidden"
             >
               <div class="flex flex-col md:flex-row">
                 <img :src="spot.image" :alt="spot.name" class="w-full md:w-1/3 h-48 md:h-auto object-cover" />
                 <div class="flex-1 p-4">
                   <div class="flex items-start justify-between mb-2">
-                    <div>
+                    <div class="min-w-0 pr-4">
                       <h3 class="text-lg font-bold text-gray-800">{{ spot.name }}</h3>
                       <p class="text-sm text-gray-400">{{ spot.location }}</p>
                     </div>
@@ -62,7 +62,7 @@
                       <span class="text-sm font-medium text-gray-700">{{ spot.rating }}</span>
                     </div>
                   </div>
-                  <p class="text-gray-500 text-sm mb-3">{{ spot.description }}</p>
+                  <p class="muted-copy mb-3">{{ spot.description }}</p>
                   <div class="flex flex-wrap gap-2 mb-3">
                     <span 
                       v-for="tag in spot.tags" 
@@ -72,7 +72,7 @@
                       {{ tag }}
                     </span>
                   </div>
-                  <div class="flex items-center justify-between text-sm text-gray-400">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-sm text-gray-400">
                     <span>{{ spot.author }} · {{ spot.date }}</span>
                     <span>{{ spot.views }} 次浏览 · {{ spot.comments }} 条评论</span>
                   </div>
@@ -82,7 +82,7 @@
           </div>
 
           <div class="space-y-6">
-            <div class="bg-white rounded-xl p-6 shadow-sm">
+            <div class="surface-card p-6">
               <h3 class="text-lg font-semibold text-gray-800 mb-4">热门钓点</h3>
               <ul class="space-y-3">
                 <li v-for="(spot, index) in hotSpots" :key="index" class="flex items-center space-x-3">
@@ -103,7 +103,7 @@
               </ul>
             </div>
 
-            <div class="bg-white rounded-xl p-6 shadow-sm">
+            <div class="surface-card p-6">
               <h3 class="text-lg font-semibold text-gray-800 mb-4">钓点统计</h3>
               <div class="space-y-4">
                 <div class="flex items-center justify-between">
@@ -125,10 +125,10 @@
               </div>
             </div>
 
-            <div class="bg-gradient-to-br from-primary to-primary/80 rounded-xl p-6 text-white">
+            <div class="bg-gradient-to-br from-primary to-cyan-500 rounded-lg p-6 text-white shadow-sm">
               <h3 class="text-lg font-semibold mb-2">分享你的钓点</h3>
               <p class="text-white/80 text-sm mb-4">分享优质钓点，获得更多钓友关注</p>
-              <button class="w-full px-4 py-2 bg-white text-primary rounded-lg hover:bg-white/90 transition-colors text-sm font-medium">
+              <button class="w-full min-h-10 px-4 py-2 bg-white text-primary rounded-lg hover:bg-white/90 transition-colors text-sm font-medium">
                 立即分享
               </button>
             </div>
@@ -140,7 +140,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 const activeFilter = ref('all')
 const sortBy = ref('newest')
@@ -208,6 +208,32 @@ const spots = [
     image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop'
   }
 ]
+
+const filterMap = {
+  lake: '湖泊',
+  river: '江河',
+  reservoir: '水库',
+  stream: '溪流',
+  blackpit: '黑坑'
+}
+
+const visibleSpots = computed(() => {
+  const filtered = activeFilter.value === 'all'
+    ? spots
+    : spots.filter((spot) => spot.tags.includes(filterMap[activeFilter.value]))
+
+  return [...filtered].sort((a, b) => {
+    if (sortBy.value === 'popular') {
+      return b.views - a.views
+    }
+
+    if (sortBy.value === 'rating') {
+      return b.rating - a.rating
+    }
+
+    return new Date(b.date) - new Date(a.date)
+  })
+})
 
 const hotSpots = [
   { name: '千岛湖路亚基地', location: '浙江杭州', rating: 4.8 },

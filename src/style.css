@@ -11,9 +11,64 @@
 body {
   font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
   background-color: #F5F5F5;
+  color: #1f2937;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 a {
   text-decoration: none;
   color: inherit;
+}
+
+button,
+select,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(30, 136, 229, 0.28);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .page-hero {
+    @apply bg-gradient-to-br from-slate-900 via-primary to-cyan-500 text-white py-12 md:py-14;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-band {
+    @apply py-10 md:py-12;
+  }
+
+  .surface-card {
+    @apply bg-white border border-gray-100 rounded-lg shadow-sm transition-all duration-300;
+  }
+
+  .surface-card-hover {
+    @apply hover:-translate-y-0.5 hover:shadow-md hover:border-primary/20;
+  }
+
+  .filter-button {
+    @apply min-h-10 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200;
+  }
+
+  .primary-action {
+    @apply min-h-10 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors text-sm font-medium;
+  }
+
+  .muted-copy {
+    @apply text-gray-500 text-sm leading-relaxed;
+  }
 }

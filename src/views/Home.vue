@@ -31,14 +31,14 @@
     </section>
 
     <section class="py-12 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="page-container">
         <h2 class="text-2xl font-bold text-center text-gray-800 mb-8">快速导航</h2>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           <router-link 
             v-for="item in quickNavItems" 
             :key="item.name"
             :to="item.path"
-            class="flex flex-col items-center p-4 rounded-xl hover:bg-gray-50 transition-all duration-200 hover:shadow-md group"
+            class="flex flex-col items-center p-4 rounded-lg hover:bg-primary/5 transition-all duration-200 hover:-translate-y-0.5 group"
           >
             <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-3 group-hover:bg-primary group-hover:scale-110 transition-all duration-200">
               <svg v-if="item.icon === 'rod'" class="w-8 h-8 text-primary group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -68,8 +68,8 @@
       </div>
     </section>
 
-    <section class="py-12 bg-bg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-bg">
+      <div class="page-container">
         <div class="flex justify-between items-center mb-8">
           <h2 class="text-2xl font-bold text-gray-800">热门内容</h2>
           <router-link to="/skills" class="text-primary hover:text-primary/80 text-sm font-medium">查看更多</router-link>
@@ -78,7 +78,7 @@
           <div 
             v-for="article in articles" 
             :key="article.id"
-            class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300"
+            class="surface-card surface-card-hover overflow-hidden"
           >
             <img :src="article.image" :alt="article.title" class="w-full h-48 object-cover" />
             <div class="p-4">
@@ -88,7 +88,7 @@
               <h3 class="text-lg font-semibold text-gray-800 mb-2 hover:text-primary transition-colors">
                 {{ article.title }}
               </h3>
-              <p class="text-gray-500 text-sm line-clamp-2">{{ article.summary }}</p>
+              <p class="muted-copy line-clamp-2">{{ article.summary }}</p>
               <div class="flex items-center mt-4 text-xs text-gray-400">
                 <span>{{ article.date }}</span>
                 <span class="mx-2">·</span>
@@ -100,8 +100,8 @@
       </div>
     </section>
 
-    <section class="py-12 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-white">
+      <div class="page-container">
         <div class="flex justify-between items-center mb-8">
           <h2 class="text-2xl font-bold text-gray-800">最新钓获</h2>
           <router-link to="/catches" class="text-primary hover:text-primary/80 text-sm font-medium">查看更多</router-link>
@@ -110,7 +110,7 @@
           <div 
             v-for="catchItem in catches" 
             :key="catchItem.id"
-            class="relative aspect-square rounded-xl overflow-hidden group"
+            class="relative aspect-square rounded-lg overflow-hidden group shadow-sm"
           >
             <img :src="catchItem.image" :alt="catchItem.title" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent">

@@ -1,20 +1,20 @@
 <template>
   <div class="pt-16">
-    <section class="bg-gradient-to-r from-primary to-primary/80 text-white py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="page-hero">
+      <div class="page-container">
         <h1 class="text-3xl md:text-4xl font-bold mb-4">钓鱼技巧</h1>
         <p class="text-white/80">掌握路亚技巧，提升钓鱼成功率</p>
       </div>
     </section>
 
-    <section class="py-12 bg-bg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-bg">
+      <div class="page-container">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div class="lg:col-span-2 space-y-6">
             <div 
               v-for="article in articles" 
               :key="article.id"
-              class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow"
+              class="surface-card surface-card-hover p-6"
             >
               <div class="flex flex-col md:flex-row gap-4">
                 <img :src="article.image" :alt="article.title" class="w-full md:w-48 h-32 object-cover rounded-lg flex-shrink-0" />
@@ -25,7 +25,7 @@
                   <h3 class="text-xl font-semibold text-gray-800 mb-2 hover:text-primary transition-colors cursor-pointer">
                     {{ article.title }}
                   </h3>
-                  <p class="text-gray-500 text-sm mb-3 line-clamp-2">{{ article.summary }}</p>
+                  <p class="muted-copy mb-3 line-clamp-2">{{ article.summary }}</p>
                   <div class="flex items-center justify-between text-sm text-gray-400">
                     <span>{{ article.date }}</span>
                     <span>{{ article.views }} 阅读</span>
@@ -36,13 +36,13 @@
           </div>
 
           <div class="space-y-6">
-            <div class="bg-white rounded-xl p-6 shadow-sm">
+            <div class="surface-card p-6">
               <h3 class="text-lg font-semibold text-gray-800 mb-4">技巧分类</h3>
               <ul class="space-y-2">
                 <li v-for="category in skillCategories" :key="category.id">
                   <button 
                     @click="activeCategory = category.id"
-                    class="w-full flex items-center justify-between p-3 rounded-lg transition-colors"
+                    class="w-full min-h-10 flex items-center justify-between p-3 rounded-lg transition-colors"
                     :class="activeCategory === category.id 
                       ? 'bg-primary/10 text-primary' 
                       : 'hover:bg-gray-50 text-gray-600'"
@@ -54,7 +54,7 @@
               </ul>
             </div>
 
-            <div class="bg-white rounded-xl p-6 shadow-sm">
+            <div class="surface-card p-6">
               <h3 class="text-lg font-semibold text-gray-800 mb-4">热门技巧</h3>
               <ul class="space-y-3">
                 <li v-for="(tip, index) in hotTips" :key="index" class="flex items-start space-x-3">
@@ -75,14 +75,14 @@
       </div>
     </section>
 
-    <section class="py-12 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-white">
+      <div class="page-container">
         <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">抛投技巧图解</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div 
             v-for="step in castSteps" 
             :key="step.id"
-            class="text-center p-6 bg-gray-50 rounded-xl"
+            class="text-center p-6 bg-gray-50 rounded-lg border border-gray-100"
           >
             <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center">
               <span class="text-2xl font-bold text-primary">{{ step.step }}</span>
@@ -94,19 +94,19 @@
       </div>
     </section>
 
-    <section class="py-12 bg-bg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-bg">
+      <div class="page-container">
         <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">标点选择指南</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div 
             v-for="spot in spots" 
             :key="spot.id"
-            class="bg-white rounded-xl overflow-hidden shadow-sm"
+            class="surface-card overflow-hidden"
           >
             <img :src="spot.image" :alt="spot.name" class="w-full h-40 object-cover" />
             <div class="p-4">
               <h3 class="font-semibold text-gray-800 mb-2">{{ spot.name }}</h3>
-              <p class="text-gray-500 text-sm mb-3">{{ spot.description }}</p>
+              <p class="muted-copy mb-3">{{ spot.description }}</p>
               <div class="flex flex-wrap gap-2">
                 <span 
                   v-for="tag in spot.tags" 

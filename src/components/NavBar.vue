@@ -1,6 +1,6 @@
 <template>
-  <nav class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <nav class="bg-white/95 shadow-sm ring-1 ring-gray-900/5 backdrop-blur fixed top-0 left-0 right-0 z-50">
+    <div class="page-container">
       <div class="flex justify-between items-center h-16">
         <div class="flex items-center">
           <router-link to="/" class="flex items-center space-x-2">
@@ -25,7 +25,9 @@
 
         <button 
           @click="mobileMenuOpen = !mobileMenuOpen"
-          class="md:hidden p-2 rounded-md text-gray-600 hover:text-primary hover:bg-gray-100"
+          class="md:hidden min-h-10 min-w-10 p-2 rounded-lg text-gray-600 hover:text-primary hover:bg-primary/5 transition-colors"
+          :aria-label="mobileMenuOpen ? '关闭导航菜单' : '打开导航菜单'"
+          :aria-expanded="mobileMenuOpen"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path v-if="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -35,15 +37,15 @@
       </div>
     </div>
 
-    <div v-if="mobileMenuOpen" class="md:hidden bg-white border-t">
+    <div v-if="mobileMenuOpen" class="md:hidden bg-white border-t border-gray-100 shadow-lg">
       <div class="px-2 pt-2 pb-3 space-y-1">
         <router-link 
           v-for="item in navItems" 
           :key="item.name"
           :to="item.path"
           @click="mobileMenuOpen = false"
-          class="block px-3 py-2 rounded-md text-gray-700 hover:text-primary hover:bg-gray-50"
-          :class="{ 'text-primary bg-gray-50': $route.path === item.path }"
+          class="block min-h-10 px-3 py-2 rounded-lg text-gray-700 hover:text-primary hover:bg-primary/5"
+          :class="{ 'text-primary bg-primary/5 font-medium': $route.path === item.path }"
         >
           {{ item.label }}
         </router-link>
@@ -69,6 +71,6 @@ const navItems = [
 
 <style scoped>
 .nav-link {
-  @apply text-gray-600 hover:text-primary transition-colors duration-200 font-medium;
+  @apply relative text-gray-600 hover:text-primary transition-colors duration-200 font-medium after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-200 hover:after:w-full;
 }
 </style>

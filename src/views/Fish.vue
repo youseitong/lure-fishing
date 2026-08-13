@@ -1,23 +1,23 @@
 <template>
   <div class="pt-16">
-    <section class="bg-gradient-to-r from-primary to-primary/80 text-white py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="page-hero">
+      <div class="page-container">
         <h1 class="text-3xl md:text-4xl font-bold mb-4">鱼种图鉴</h1>
         <p class="text-white/80">了解目标鱼种，提高钓鱼成功率</p>
       </div>
     </section>
 
-    <section class="py-8 bg-white border-b">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="py-6 bg-white border-b border-gray-100">
+      <div class="page-container">
         <div class="flex flex-wrap gap-3">
           <button 
             v-for="category in categories" 
             :key="category.id"
             @click="activeCategory = category.id"
-            class="px-4 py-2 rounded-full transition-all duration-200"
+            class="filter-button"
             :class="activeCategory === category.id 
-              ? 'bg-primary text-white shadow-md' 
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'"
+              ? 'bg-primary text-white shadow-sm' 
+              : 'bg-gray-100 text-gray-600 hover:bg-primary/10 hover:text-primary'"
           >
             {{ category.name }}
           </button>
@@ -25,13 +25,13 @@
       </div>
     </section>
 
-    <section class="py-12 bg-bg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-bg">
+      <div class="page-container">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div 
-            v-for="fish in fishList" 
+            v-for="fish in filteredFishList" 
             :key="fish.id"
-            class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer"
+            class="surface-card surface-card-hover overflow-hidden cursor-pointer"
             @click="selectedFish = fish"
           >
             <div class="relative">
@@ -47,7 +47,7 @@
                 <h3 class="text-xl font-bold text-gray-800">{{ fish.name }}</h3>
                 <span class="text-sm text-gray-400">{{ fish.scientificName }}</span>
               </div>
-              <p class="text-gray-500 text-sm mb-3">{{ fish.description }}</p>
+              <p class="muted-copy mb-3">{{ fish.description }}</p>
               <div class="flex flex-wrap gap-2">
                 <span 
                   v-for="tag in fish.tags" 
@@ -63,11 +63,11 @@
       </div>
     </section>
 
-    <section class="py-12 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="section-band bg-white">
+      <div class="page-container">
         <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">鱼种对比</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full border-collapse">
+        <div class="overflow-x-auto rounded-lg border border-gray-100 shadow-sm">
+          <table class="w-full border-collapse bg-white">
             <thead>
               <tr class="bg-gray-50">
                 <th class="px-4 py-3 text-left text-sm font-semibold text-gray-600">鱼种</th>
@@ -78,7 +78,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr v-for="fish in fishList" :key="fish.id" class="border-t hover:bg-gray-50">
+              <tr v-for="fish in filteredFishList" :key="fish.id" class="border-t border-gray-100 hover:bg-gray-50">
                 <td class="px-4 py-3">
                   <div class="flex items-center space-x-3">
                     <img :src="fish.image" :alt="fish.name" class="w-12 h-12 rounded-lg object-cover" />
@@ -98,15 +98,16 @@
 
     <div 
       v-if="selectedFish"
-      class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+      class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 backdrop-blur-sm"
       @click.self="selectedFish = null"
     >
-      <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
         <div class="relative">
           <img :src="selectedFish.image" :alt="selectedFish.name" class="w-full h-64 object-cover" />
           <button 
             @click="selectedFish = null"
-            class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors"
+            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors"
+            aria-label="关闭鱼种详情"
           >
             <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -143,7 +144,7 @@
           </div>
           <div>
             <h3 class="font-semibold text-gray-800 mb-2">详细介绍</h3>
-            <p class="text-gray-500 text-sm leading-relaxed">{{ selectedFish.details }}</p>
+            <p class="muted-copy">{{ selectedFish.details }}</p>
           </div>
           <div class="mt-6">
             <h3 class="font-semibold text-gray-800 mb-2">钓法建议</h3>
@@ -163,7 +164,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 const activeCategory = ref('all')
 const selectedFish = ref(null)
@@ -297,4 +298,21 @@ const fishList = [
     ]
   }
 ]
+
+const filteredFishList = computed(() => {
+  if (activeCategory.value === 'all') {
+    return fishList
+  }
+
+  if (activeCategory.value === 'predatory') {
+    return fishList.filter((fish) => fish.tags.some((tag) => ['热门', '伏击型', '高速'].includes(tag)))
+  }
+
+  const categoryMap = {
+    freshwater: '淡水鱼',
+    saltwater: '海水鱼'
+  }
+
+  return fishList.filter((fish) => fish.category === categoryMap[activeCategory.value])
+})
 </script>
