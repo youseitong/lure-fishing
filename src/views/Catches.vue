@@ -174,7 +174,7 @@ const catches = [
     location: '千岛湖',
     fishType: 'bass',
     likes: 256,
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
+    image: '/media/lure_cast_sunset.jpg'
   },
   {
     id: 2,
@@ -185,7 +185,7 @@ const catches = [
     location: '长江',
     fishType: 'culter',
     likes: 189,
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
+    image: '/media/lure_underwater.jpg'
   },
   {
     id: 3,
@@ -196,7 +196,7 @@ const catches = [
     location: '青龙山水库',
     fishType: 'mandarin',
     likes: 145,
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
+    image: '/media/lure_tackle_close.jpg'
   },
   {
     id: 4,
@@ -207,7 +207,7 @@ const catches = [
     location: '太湖',
     fishType: 'catfish',
     likes: 312,
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
+    image: '/media/lure_night.jpg'
   },
   {
     id: 5,
@@ -218,7 +218,7 @@ const catches = [
     location: '天目湖',
     fishType: 'culter',
     likes: 98,
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
+    image: '/media/lure_catch.jpg'
   },
   {
     id: 6,
@@ -229,7 +229,7 @@ const catches = [
     location: '鄱阳湖',
     fishType: 'other',
     likes: 423,
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
+    image: '/media/lure_stream.jpg'
   },
   {
     id: 7,
@@ -240,7 +240,7 @@ const catches = [
     location: '湿地',
     fishType: 'other',
     likes: 178,
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
+    image: '/media/lure_hero.jpg'
   },
   {
     id: 8,
@@ -251,7 +251,7 @@ const catches = [
     location: '小溪',
     fishType: 'other',
     likes: 134,
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop'
+    image: '/media/lure_gear.jpg'
   }
 ]
 
@@ -271,7 +271,7 @@ const highlights = [
     location: '太湖',
     date: '2024-01-14',
     likes: 312,
-    image: 'https://images.unsplash.com/photo-1512058793329-d35425958520?w=1920&h=1080&fit=crop'
+    image: '/media/lure_cast_sunset.jpg'
   },
   {
     title: '千岛湖巨鲈',
@@ -280,7 +280,7 @@ const highlights = [
     location: '千岛湖',
     date: '2024-01-15',
     likes: 256,
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop'
+    image: '/media/lure_underwater.jpg'
   },
   {
     title: '鳡鱼王者',
@@ -289,7 +289,7 @@ const highlights = [
     location: '鄱阳湖',
     date: '2024-01-13',
     likes: 423,
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop'
+    image: '/media/lure_tackle_close.jpg'
   }
 ]
 

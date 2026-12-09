@@ -153,16 +153,47 @@ const slides = [
     description: '从零开始学习路亚，掌握装备、抛投与标点'
   },
   {
-    type: 'image',
-    image: '/media/lure_hero.jpg',
-    title: '晨雾湖面，一杆入水',
-    description: '从零开始学习路亚钓鱼，掌握必备技巧'
+    type: 'video',
+    src: '/media/lure_promo2.mp4',
+    poster: '/media/lure_cast_sunset.jpg',
+    title: '水下诱鱼 · 水面爆口',
+    description: '假饵泳姿、中鱼瞬间与黄金时段实战'
   },
   {
     type: 'image',
-    image: '/media/lure_gear.jpg',
-    title: '新手装备推荐',
-    description: '精选适合新手的入门装备组合'
+    image: '/media/lure_cast_sunset.jpg',
+    title: '夕阳抛投',
+    description: '河流岩石岸边的黄金时段'
+  },
+  {
+    type: 'image',
+    image: '/media/lure_underwater.jpg',
+    title: '水下视角',
+    description: '软虫假饵在水中的泳姿'
+  },
+  {
+    type: 'image',
+    image: '/media/lure_stream.jpg',
+    title: '溪流作钓',
+    description: '山涧清流中的路亚体验'
+  },
+  {
+    type: 'image',
+    image: '/media/lure_night.jpg',
+    title: '夜钓静岸',
+    description: '头灯微光下的夜路亚'
+  },
+  {
+    type: 'image',
+    image: '/media/lure_tackle_close.jpg',
+    title: '硬饵特写',
+    description: '米诺与亮片的细节之美'
+  },
+  {
+    type: 'image',
+    image: '/media/lure_catch.jpg',
+    title: '获鱼瞬间',
+    description: '大口黑鲈的实战记录'
   }
 ]
 
@@ -181,7 +212,7 @@ const articles = [
     title: '新手路亚装备选择指南',
     summary: '作为路亚新手，如何选择适合自己的第一套装备？本文详细介绍鱼竿、渔轮、鱼线和假饵的选择要点。',
     category: '装备指南',
-    image: '/media/lure_gear.jpg',
+    image: '/media/lure_tackle_close.jpg',
     date: '2024-01-15',
     views: 3280
   },
@@ -190,7 +221,7 @@ const articles = [
     title: '水滴轮抛投技巧详解',
     summary: '水滴轮是路亚钓法中常用的渔轮类型，掌握正确的抛投技巧是入门的关键。本文图文并茂讲解水滴轮抛投方法。',
     category: '钓鱼技巧',
-    image: '/media/lure_hero.jpg',
+    image: '/media/lure_cast_sunset.jpg',
     date: '2024-01-12',
     views: 2856
   },
@@ -199,23 +230,23 @@ const articles = [
     title: '翘嘴鲌钓法全攻略',
     summary: '翘嘴鲌是路亚爱好者最喜爱的目标鱼种之一，本文介绍翘嘴鲌的习性、栖息环境和最佳钓法。',
     category: '鱼种图鉴',
-    image: '/media/lure_gear.jpg',
+    image: '/media/lure_stream.jpg',
     date: '2024-01-10',
     views: 4120
   }
 ]
 
 const catches = [
-  { id: 1, image: '/media/lure_gear.jpg', title: '巨鲈上钩', weight: '5.2kg' },
-  { id: 2, image: '/media/lure_hero.jpg', title: '凶猛翘嘴', weight: '3.8kg' },
-  { id: 3, image: '/media/lure_hero.jpg', title: '桂花鱼', weight: '1.5kg' },
-  { id: 4, image: '/media/lure_gear.jpg', title: '大鲶鱼', weight: '8.0kg' }
+  { id: 1, image: '/media/lure_catch.jpg', title: '巨鲈上钩', weight: '5.2kg' },
+  { id: 2, image: '/media/lure_underwater.jpg', title: '凶猛翘嘴', weight: '3.8kg' },
+  { id: 3, image: '/media/lure_stream.jpg', title: '桂花鱼', weight: '1.5kg' },
+  { id: 4, image: '/media/lure_cast_sunset.jpg', title: '大鲶鱼', weight: '8.0kg' }
 ]
 
 onMounted(() => {
   slideInterval = setInterval(() => {
     currentSlide.value = (currentSlide.value + 1) % slides.length
-  }, 4000)
+  }, 5000)
 })
 
 onUnmounted(() => {

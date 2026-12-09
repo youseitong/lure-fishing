@@ -144,7 +144,7 @@ const equipmentList = [
     tags: ['新手推荐', '套装'],
     categoryId: 'rod',
     price: '¥399',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop'
+    image: '/media/lure_cast_sunset.jpg'
   },
   {
     id: 2,
@@ -153,7 +153,7 @@ const equipmentList = [
     tags: ['水滴轮', '专业'],
     categoryId: 'reel',
     price: '¥699',
-    image: 'https://images.unsplash.com/photo-1512058793329-d35425958520?w=800&h=600&fit=crop'
+    image: '/media/lure_underwater.jpg'
   },
   {
     id: 3,
@@ -162,7 +162,7 @@ const equipmentList = [
     tags: ['纺车轮', '新手'],
     categoryId: 'reel',
     price: '¥459',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=600&fit=crop'
+    image: '/media/lure_tackle_close.jpg'
   },
   {
     id: 4,
@@ -171,7 +171,7 @@ const equipmentList = [
     tags: ['PE线', '高强度'],
     categoryId: 'line',
     price: '¥129',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop'
+    image: '/media/lure_night.jpg'
   },
   {
     id: 5,
@@ -180,7 +180,7 @@ const equipmentList = [
     tags: ['硬饵', '套装'],
     categoryId: 'lure',
     price: '¥89',
-    image: 'https://images.unsplash.com/photo-1512058793329-d35425958520?w=800&h=600&fit=crop'
+    image: '/media/lure_catch.jpg'
   },
   {
     id: 6,
@@ -189,7 +189,7 @@ const equipmentList = [
     tags: ['软饵', '精细'],
     categoryId: 'lure',
     price: '¥69',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=600&fit=crop'
+    image: '/media/lure_stream.jpg'
   }
 ]
 

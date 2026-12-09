@@ -166,7 +166,7 @@ const spots = [
     date: '2024-01-15',
     views: 3256,
     comments: 128,
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop'
+    image: '/media/lure_cast_sunset.jpg'
   },
   {
     id: 2,
@@ -179,7 +179,7 @@ const spots = [
     date: '2024-01-12',
     views: 2180,
     comments: 86,
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop'
+    image: '/media/lure_underwater.jpg'
   },
   {
     id: 3,
@@ -192,7 +192,7 @@ const spots = [
     date: '2024-01-10',
     views: 1890,
     comments: 72,
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop'
+    image: '/media/lure_tackle_close.jpg'
   },
   {
     id: 4,
@@ -205,7 +205,7 @@ const spots = [
     date: '2024-01-08',
     views: 1256,
     comments: 45,
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop'
+    image: '/media/lure_night.jpg'
   }
 ]
 
