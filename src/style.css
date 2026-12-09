@@ -71,4 +71,52 @@ a:focus-visible {
   .muted-copy {
     @apply text-gray-500 text-sm leading-relaxed;
   }
+
+  .section-head {
+    @apply flex items-end justify-between gap-4 mb-8;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-gray-900;
+  }
+
+  .section-sub {
+    @apply text-gray-500 text-sm mt-1;
+  }
+
+  .callout-card {
+    @apply rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/5 via-white to-secondary/5 p-5 md:p-7 shadow-sm;
+  }
+
+  .stat-pill {
+    @apply rounded-xl bg-white border border-gray-100 px-3 py-2.5 shadow-sm;
+  }
+
+  .stat-label {
+    @apply block text-[11px] uppercase tracking-wide text-gray-400 mb-0.5;
+  }
+
+  .stat-value {
+    @apply block text-sm font-bold text-gray-900;
+  }
+
+  .data-table {
+    @apply w-full text-sm text-left bg-white;
+  }
+
+  .data-table th {
+    @apply bg-slate-50 text-gray-600 font-semibold px-4 py-3 border-b border-gray-100 whitespace-nowrap;
+  }
+
+  .data-table td {
+    @apply px-4 py-3 border-b border-gray-50 text-gray-600 align-top;
+  }
+
+  .data-table tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .priority-dots {
+    @apply text-secondary tracking-tight;
+  }
 }

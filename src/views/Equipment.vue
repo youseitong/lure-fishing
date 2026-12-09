@@ -139,56 +139,56 @@ const categories = [
 const equipmentList = [
   {
     id: 1,
-    name: '入门级路亚竿套装',
-    description: '适合新手的高性价比套装，包含鱼竿、渔轮和基础配件',
-    tags: ['新手推荐', '套装'],
+    name: 'ML 直柄路亚竿 1.98–2.1m',
+    description: '新手首选：中轻调，适投范围广，江河湖库通用。先别急着上枪柄。',
+    tags: ['直柄', 'ML', '新手必选'],
     categoryId: 'rod',
-    price: '¥399',
+    price: '¥200–300',
     image: '/media/lure_cast_sunset.jpg'
   },
   {
     id: 2,
-    name: '水滴轮路亚竿',
-    description: '专业级水滴轮配置，适合精准抛投和控鱼',
-    tags: ['水滴轮', '专业'],
+    name: '2000–2500 纺车轮',
+    description: '出线顺、几乎不炸线。等你能连续抛 10 次不乱线，再考虑水滴轮。',
+    tags: ['纺车轮', '防炸线'],
     categoryId: 'reel',
-    price: '¥699',
-    image: '/media/lure_underwater.jpg'
+    price: '¥200–280',
+    image: '/media/lure_gear.jpg'
   },
   {
     id: 3,
-    name: '纺车轮路亚竿',
-    description: '操作简单，适合新手入门和远投',
-    tags: ['纺车轮', '新手'],
+    name: '水滴轮（进阶）',
+    description: '精度高但要调刹车，新手十抛九炒粉。练熟纺车后再上。',
+    tags: ['水滴轮', '进阶'],
     categoryId: 'reel',
-    price: '¥459',
-    image: '/media/lure_tackle_close.jpg'
+    price: '¥300+',
+    image: '/media/lure_underwater.jpg'
   },
   {
     id: 4,
-    name: 'PE编织线',
-    description: '高强度编织线，适合远投和搏大鱼',
-    tags: ['PE线', '高强度'],
+    name: 'PE 0.8–1.2 号 + 碳前导',
+    description: '主线用 PE 求灵敏远投；前导 2–3 号碳线约 1m，防磨、更隐蔽。',
+    tags: ['PE', '前导'],
     categoryId: 'line',
-    price: '¥129',
+    price: '¥90–150',
     image: '/media/lure_night.jpg'
   },
   {
     id: 5,
-    name: '米诺假饵套装',
-    description: '多种颜色和尺寸，适合不同水层和鱼种',
-    tags: ['硬饵', '套装'],
+    name: '亮片 + 米诺入门组',
+    description: '3–7g 亮片匀收搜鱼；6–10g 浅潜米诺匀收加小抽，专攻中上层。',
+    tags: ['硬饵', '中上层'],
     categoryId: 'lure',
-    price: '¥89',
-    image: '/media/lure_catch.jpg'
+    price: '¥80–150',
+    image: '/media/lure_tackle_close.jpg'
   },
   {
     id: 6,
-    name: '软饵套装',
-    description: '卷尾蛆、软虫等多种软饵，适合精细钓法',
-    tags: ['软饵', '精细'],
+    name: '铅头钩 + T 尾软虫',
+    description: '3.5–5g 摸底层，跳底停顿，鳜鲈鲶常中。容错高、耐用。',
+    tags: ['软饵', '底层'],
     categoryId: 'lure',
-    price: '¥69',
+    price: '¥40–80',
     image: '/media/lure_stream.jpg'
   }
 ]
@@ -204,26 +204,26 @@ const filteredEquipmentList = computed(() => {
 const starterSets = [
   {
     id: 1,
-    name: '入门探索套装',
-    level: '新手入门',
-    includes: ['1.8m路亚竿', '纺车轮', '尼龙线', '假饵5个', '配件包'],
-    price: '¥299',
+    name: '微物/溪流起步',
+    level: '预算友好',
+    includes: ['UL/L–ML 直柄 1.98m', '1000–2000 纺车', 'PE 0.8 + 碳前导', '3–5g 亮片', '铅头+软虫'],
+    price: '¥300–500',
     gradient: 'from-blue-500 to-blue-600'
   },
   {
     id: 2,
-    name: '进阶全能套装',
-    level: '进阶提升',
-    includes: ['2.1m路亚竿', '水滴轮', 'PE线', '假饵10个', '路亚盒', '控鱼器'],
-    price: '¥599',
+    name: '淡水泛用黄金套',
+    level: '新手最推荐',
+    includes: ['ML/M 直柄 2.1m', '2000–2500 纺车', 'PE 1.0 + 碳前导', '亮片+米诺+软虫', '钳/别针/路亚盒'],
+    price: '¥700–1100',
     gradient: 'from-secondary to-orange-600'
   },
   {
     id: 3,
-    name: '专业竞技套装',
-    level: '专业竞技',
-    includes: ['2.4m专业竿', '高端水滴轮', '编织线', '假饵20个', '路亚箱', '控鱼器', '摘钩器'],
-    price: '¥1299',
+    name: '水库远投进阶',
+    level: '有基础再上',
+    includes: ['M 调 2.1–2.4m', '可选手柄水滴', 'PE 1.0–1.5', '加重米诺/复合亮片', '控鱼器+路亚箱'],
+    price: '¥1000+',
     gradient: 'from-purple-500 to-purple-700'
   }
 ]

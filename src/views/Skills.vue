@@ -132,48 +132,48 @@ const activeCategory = ref('all')
 const articles = [
   {
     id: 1,
-    title: '水滴轮侧抛技巧详解',
-    summary: '侧抛是水滴轮最常用的抛投方式，适合近距离精准投放。本文详细讲解侧抛的动作要领和注意事项。',
+    title: '纺车轮过头抛：新手第一课',
+    summary: '打开线挡、压线、过头挥杆、松指出线、合挡收线。先求顺畅不乱线，再求距离。',
     category: '抛投技巧',
     image: '/media/lure_cast_sunset.jpg',
-    date: '2024-01-18',
-    views: 3520
+    date: '2026-03-01',
+    views: 5520
   },
   {
     id: 2,
-    title: '纺车轮远投技巧',
-    summary: '纺车轮适合远距离抛投，掌握正确的抛投姿势和发力技巧是关键。本文图文并茂讲解纺车轮远投方法。',
-    category: '抛投技巧',
+    title: '三种控饵：匀收 / 跳底 / 抽停',
+    summary: '让饵「活」起来靠节奏。亮片匀收、软虫跳底停顿、米诺抽停，覆盖大多数淡水口。',
+    category: '操作手法',
     image: '/media/lure_underwater.jpg',
-    date: '2024-01-15',
-    views: 2890
+    date: '2026-03-01',
+    views: 4890
   },
   {
     id: 3,
-    title: '如何寻找有效钓点',
-    summary: '找到好的钓点是钓鱼成功的一半。本文介绍如何根据地形、水流、季节等因素寻找路亚标点。',
+    title: '先找结构，再换假饵',
+    summary: '水草边、桥墩、深浅交界、进出水口。盲抛开阔水面，再好的饵也难救空军。',
     category: '标点选择',
-    image: '/media/lure_tackle_close.jpg',
-    date: '2024-01-12',
+    image: '/media/lure_stream.jpg',
+    date: '2026-02-20',
     views: 4150
   },
   {
     id: 4,
-    title: '目标水层控制技巧',
-    summary: '不同鱼种活跃在不同水层，掌握水层控制技巧能大大提高中鱼率。本文介绍如何根据假饵类型控制水层。',
+    title: '水层对照：上中下怎么搜',
+    summary: '亮片/米诺中上，VIB/铁板中层，铅头软虫底层。先判断鱼在哪一层，再决定换饵。',
     category: '水层控制',
     image: '/media/lure_night.jpg',
-    date: '2024-01-10',
-    views: 3280
+    date: '2026-02-18',
+    views: 3680
   },
   {
     id: 5,
-    title: '假饵操作手法大全',
-    summary: '不同假饵需要不同的操控手法。本文详细介绍米诺、铅笔、波扒、软饵等常见假饵的操作技巧。',
-    category: '操作手法',
-    image: '/media/lure_catch.jpg',
-    date: '2024-01-08',
-    views: 4520
+    title: '为什么不建议新手先玩水滴',
+    summary: '水滴要调刹车和出线速度，新手容易炒粉。纺车练稳抛投与落点，再升级枪柄。',
+    category: '抛投技巧',
+    image: '/media/lure_tackle_close.jpg',
+    date: '2026-02-12',
+    views: 6120
   }
 ]
 
@@ -187,18 +187,18 @@ const skillCategories = [
 ]
 
 const hotTips = [
-  { title: '新手如何避免炒粉', views: 5230 },
-  { title: '如何判断咬口', views: 4180 },
-  { title: '线结绑法大全', views: 3890 },
-  { title: '如何选择假饵颜色', views: 3560 },
-  { title: '夜钓技巧分享', views: 3210 }
+  { title: '新手先纺车，别急水滴', views: 8230 },
+  { title: '匀收 / 跳底 / 抽停怎么练', views: 7180 },
+  { title: 'PE 为什么要接前导', views: 5890 },
+  { title: '浑水用亮色，清水用自然色', views: 4560 },
+  { title: '早晚窗口比中午更容易口', views: 4210 }
 ]
 
 const castSteps = [
-  { id: 1, step: '1', title: '准备姿势', description: '双脚与肩同宽，身体侧对目标，鱼竿与地面成45度角' },
-  { id: 2, step: '2', title: '蓄力阶段', description: '将假饵后摆至身后，感受鱼竿的弹性弯曲' },
-  { id: 3, step: '3', title: '发力抛投', description: '利用腰部和手臂力量，向前挥杆并适时出线' },
-  { id: 4, step: '4', title: '控制落点', description: '根据目标距离控制刹车，确保假饵精准落位' }
+  { id: 1, step: '1', title: '开挡压线', description: '打开纺车线挡，食指轻压线杯上的线，饵下垂预留约 10–15cm' },
+  { id: 2, step: '2', title: '过头蓄力', description: '竿尖朝后过头，身体侧对目标，感受竿稍负载' },
+  { id: 3, step: '3', title: '挥出松指', description: '向前挥杆，竿过耳侧上方时松开压线手指，让饵飞出' },
+  { id: 4, step: '4', title: '合挡开收', description: '饵落水前或刚落水合上线挡，开始按目标水层收线' }
 ]
 
 const spots = [
