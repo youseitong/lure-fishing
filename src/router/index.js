@@ -4,38 +4,73 @@ const routes = [
   {
     path: '/',
     name: 'Home',
-    component: () => import('../views/Home.vue')
+    component: () => import('../views/Home.vue'),
+    meta: { title: '首页', description: '路亚钓鱼新手入门：装备、技巧、鱼种、钓点与钓获分享' }
   },
   {
     path: '/equipment',
     name: 'Equipment',
-    component: () => import('../views/Equipment.vue')
+    component: () => import('../views/Equipment.vue'),
+    meta: { title: '装备指南', description: '路亚竿、轮、线、假饵等新手装备选择建议' }
   },
   {
     path: '/skills',
     name: 'Skills',
-    component: () => import('../views/Skills.vue')
+    component: () => import('../views/Skills.vue'),
+    meta: { title: '钓鱼技巧', description: '抛投、操控、标点与水层等路亚基础技巧' }
   },
   {
     path: '/fish',
     name: 'Fish',
-    component: () => import('../views/Fish.vue')
+    component: () => import('../views/Fish.vue'),
+    meta: { title: '鱼种图鉴', description: '常见路亚目标鱼种习性与钓法简介' }
   },
   {
     path: '/spots',
     name: 'Spots',
-    component: () => import('../views/Spots.vue')
+    component: () => import('../views/Spots.vue'),
+    meta: { title: '钓点分享', description: '水库、河流、溪流等路亚钓点思路' }
   },
   {
     path: '/catches',
     name: 'Catches',
-    component: () => import('../views/Catches.vue')
+    component: () => import('../views/Catches.vue'),
+    meta: { title: '钓获记录', description: '路亚钓获展示与分享' }
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: () => import('../views/NotFound.vue'),
+    meta: { title: '页面不存在', description: '找不到该页面' }
   }
 ]
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
+  routes,
+  scrollBehavior(to, from, saved) {
+    if (saved) return saved
+    if (to.hash) return { el: to.hash, behavior: 'smooth' }
+    return { top: 0 }
+  },
+  linkActiveClass: 'router-link-active',
+  linkExactActiveClass: 'router-link-exact-active'
+})
+
+router.afterEach((to) => {
+  const base = '路亚钓鱼'
+  const page = to.meta?.title
+  document.title = page ? `${page} · ${base}` : `${base} - 新手入门指南`
+  const desc = to.meta?.description
+  if (desc) {
+    let el = document.querySelector('meta[name="description"]')
+    if (!el) {
+      el = document.createElement('meta')
+      el.setAttribute('name', 'description')
+      document.head.appendChild(el)
+    }
+    el.setAttribute('content', desc)
+  }
 })
 
 export default router

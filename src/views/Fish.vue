@@ -35,7 +35,7 @@
             @click="selectedFish = fish"
           >
             <div class="relative">
-              <img :src="fish.image" :alt="fish.name" class="w-full h-56 object-cover" />
+              <img :src="fish.image" :alt="fish.name" class="w-full h-56 object-cover" loading="lazy" decoding="async" />
               <div class="absolute top-3 left-3">
                 <span class="px-3 py-1 bg-white/90 rounded-full text-sm font-medium text-gray-700">
                   {{ fish.category }}
@@ -81,7 +81,7 @@
               <tr v-for="fish in filteredFishList" :key="fish.id" class="border-t border-gray-100 hover:bg-gray-50">
                 <td class="px-4 py-3">
                   <div class="flex items-center space-x-3">
-                    <img :src="fish.image" :alt="fish.name" class="w-12 h-12 rounded-lg object-cover" />
+                    <img :src="fish.image" :alt="fish.name" class="w-12 h-12 rounded-lg object-cover" loading="lazy" decoding="async" />
                     <span class="font-medium text-gray-800">{{ fish.name }}</span>
                   </div>
                 </td>
@@ -103,7 +103,7 @@
     >
       <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
         <div class="relative">
-          <img :src="selectedFish.image" :alt="selectedFish.name" class="w-full h-64 object-cover" />
+          <img :src="selectedFish.image" :alt="selectedFish.name" class="w-full h-64 object-cover" loading="lazy" decoding="async" />
           <button 
             @click="selectedFish = null"
             class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors"

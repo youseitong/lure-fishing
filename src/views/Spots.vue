@@ -48,7 +48,7 @@
               class="surface-card surface-card-hover overflow-hidden"
             >
               <div class="flex flex-col md:flex-row">
-                <img :src="spot.image" :alt="spot.name" class="w-full md:w-1/3 h-48 md:h-auto object-cover" />
+                <img :src="spot.image" :alt="spot.name" class="w-full md:w-1/3 h-48 md:h-auto object-cover" loading="lazy" decoding="async" />
                 <div class="flex-1 p-4">
                   <div class="flex items-start justify-between mb-2">
                     <div class="min-w-0 pr-4">

@@ -33,7 +33,7 @@
             :key="item.id"
             class="surface-card surface-card-hover overflow-hidden"
           >
-            <img :src="item.image" :alt="item.name" class="w-full h-48 object-cover" />
+            <img :src="item.image" :alt="item.name" class="w-full h-48 object-cover" loading="lazy" decoding="async" />
             <div class="p-4">
               <h3 class="text-lg font-semibold text-gray-800 mb-2">{{ item.name }}</h3>
               <p class="muted-copy mb-3">{{ item.description }}</p>

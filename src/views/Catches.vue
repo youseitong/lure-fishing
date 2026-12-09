@@ -45,8 +45,7 @@
               <img 
                 :src="catchItem.image" 
                 :alt="catchItem.title" 
-                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              />
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" decoding="async" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               <div class="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                 <div class="flex items-center justify-between">
@@ -83,7 +82,7 @@
             class="relative rounded-lg overflow-hidden shadow-sm"
             :class="index === 0 ? 'md:col-span-2' : ''"
           >
-            <img :src="highlight.image" :alt="highlight.title" class="w-full h-64 object-cover" />
+            <img :src="highlight.image" :alt="highlight.title" class="w-full h-64 object-cover" loading="lazy" decoding="async" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
               <div class="absolute bottom-0 left-0 right-0 p-6">
                 <div class="flex items-center space-x-2 mb-2">

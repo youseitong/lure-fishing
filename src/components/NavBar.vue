@@ -17,7 +17,8 @@
             :key="item.name"
             :to="item.path"
             class="nav-link"
-            :class="{ 'text-primary': $route.path === item.path }"
+            active-class="text-primary"
+            exact-active-class="text-primary"
           >
             {{ item.label }}
           </router-link>

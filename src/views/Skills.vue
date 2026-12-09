@@ -17,7 +17,7 @@
               class="surface-card surface-card-hover p-6"
             >
               <div class="flex flex-col md:flex-row gap-4">
-                <img :src="article.image" :alt="article.title" class="w-full md:w-48 h-32 object-cover rounded-lg flex-shrink-0" />
+                <img :src="article.image" :alt="article.title" class="w-full md:w-48 h-32 object-cover rounded-lg flex-shrink-0" loading="lazy" decoding="async" />
                 <div class="flex-1">
                   <span class="inline-block px-3 py-1 text-xs font-medium text-primary bg-primary/10 rounded-full mb-2">
                     {{ article.category }}
@@ -103,7 +103,7 @@
             :key="spot.id"
             class="surface-card overflow-hidden"
           >
-            <img :src="spot.image" :alt="spot.name" class="w-full h-40 object-cover" />
+            <img :src="spot.image" :alt="spot.name" class="w-full h-40 object-cover" loading="lazy" decoding="async" />
             <div class="p-4">
               <h3 class="font-semibold text-gray-800 mb-2">{{ spot.name }}</h3>
               <p class="muted-copy mb-3">{{ spot.description }}</p>
