@@ -44,11 +44,7 @@
           <div class="page-container w-full pb-14 md:pb-16">
             <p class="text-secondary text-sm font-semibold tracking-wide mb-2">新手友好 · 淡水路亚</p>
             <h1 class="text-3xl md:text-5xl font-bold text-white mb-3 max-w-3xl">{{ slide.title }}</h1>
-            <p class="text-gray-200 text-sm md:text-lg max-w-2xl mb-6">{{ slide.description }}</p>
-            <div class="flex flex-wrap gap-3">
-              <router-link to="/equipment" class="primary-action shadow-lg shadow-primary/30">先看装备怎么配</router-link>
-              <router-link to="/skills" class="min-h-10 px-4 py-2 rounded-lg bg-white/15 text-white hover:bg-white/25 text-sm font-medium backdrop-blur">学抛投与控饵</router-link>
-            </div>
+            <p class="text-gray-200 text-sm md:text-lg max-w-2xl">{{ slide.description }}</p>
           </div>
         </div>
       </div>
