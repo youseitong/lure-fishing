@@ -24,8 +24,11 @@
           </ul>
         </div>
       </div>
-      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm space-y-2">
         <p>&copy; {{ year }} 路亚钓鱼 · 新手入门科普</p>
+        <p class="text-xs text-gray-500 max-w-2xl mx-auto">
+          装备页「选购」可能含电商联盟推广链接；佣金不影响你看到的价格。内容为选购思路，非代言或质保承诺。
+        </p>
       </div>
     </div>
   </footer>
@@ -36,7 +39,7 @@ const year = new Date().getFullYear()
 
 const navItems = [
   { name: 'Home', path: '/', label: '首页' },
-  { name: 'Equipment', path: '/equipment', label: '装备指南' },
+  { name: 'Equipment', path: '/equipment', label: '装备选购' },
   { name: 'Skills', path: '/skills', label: '钓鱼技巧' },
   { name: 'Fish', path: '/fish', label: '鱼种图鉴' },
   { name: 'Spots', path: '/spots', label: '钓点思路' },

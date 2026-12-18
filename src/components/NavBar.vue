@@ -62,7 +62,7 @@ const mobileMenuOpen = ref(false)
 
 const navItems = [
   { name: 'Home', path: '/', label: '首页' },
-  { name: 'Equipment', path: '/equipment', label: '装备指南' },
+  { name: 'Equipment', path: '/equipment', label: '装备选购' },
   { name: 'Skills', path: '/skills', label: '钓鱼技巧' },
   { name: 'Fish', path: '/fish', label: '鱼种图鉴' },
   { name: 'Spots', path: '/spots', label: '钓点思路' },

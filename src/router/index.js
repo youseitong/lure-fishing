@@ -11,7 +11,7 @@ const routes = [
     path: '/equipment',
     name: 'Equipment',
     component: () => import('../views/Equipment.vue'),
-    meta: { title: '装备指南', description: '路亚竿、轮、线、假饵等新手装备选择建议' }
+    meta: { title: '装备选购', description: '路亚竿、轮、线、假饵新手选购清单，可跳转电商比价下单' }
   },
   {
     path: '/skills',
