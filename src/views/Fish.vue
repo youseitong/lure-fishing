@@ -27,12 +27,18 @@
 
     <section class="section-band bg-bg">
       <div class="page-container">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <p v-if="filteredFishList.length === 0" class="text-center text-gray-500 py-12">
+          海水鱼条目暂未收录，本站目前聚焦淡水路亚入门。请切换「淡水鱼」或「掠食性鱼类」。
+        </p>
+        <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div 
             v-for="fish in filteredFishList" 
             :key="fish.id"
             class="surface-card surface-card-hover overflow-hidden cursor-pointer"
+            role="button"
+            tabindex="0"
             @click="selectedFish = fish"
+            @keydown.enter="selectedFish = fish"
           >
             <div class="relative">
               <img :src="fish.image" :alt="fish.name" class="w-full h-56 object-cover" loading="lazy" decoding="async" />
@@ -63,7 +69,7 @@
       </div>
     </section>
 
-    <section class="section-band bg-white">
+    <section v-if="filteredFishList.length > 0" class="section-band bg-white">
       <div class="page-container">
         <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">鱼种对比</h2>
         <div class="overflow-x-auto rounded-lg border border-gray-100 shadow-sm">

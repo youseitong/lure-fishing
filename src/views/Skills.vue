@@ -11,10 +11,13 @@
       <div class="page-container">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div class="lg:col-span-2 space-y-6">
-            <div 
-              v-for="article in articles" 
+            <p v-if="filteredArticles.length === 0" class="surface-card p-8 text-center text-gray-500">
+              该分类暂无条目。季节攻略后续补充，可先看抛投、标点、水层与操作手法。
+            </p>
+            <article 
+              v-for="article in filteredArticles" 
               :key="article.id"
-              class="surface-card surface-card-hover p-6"
+              class="surface-card p-6"
             >
               <div class="flex flex-col md:flex-row gap-4">
                 <img :src="article.image" :alt="article.title" class="w-full md:w-48 h-32 object-cover rounded-lg flex-shrink-0" loading="lazy" decoding="async" />
@@ -22,17 +25,14 @@
                   <span class="inline-block px-3 py-1 text-xs font-medium text-primary bg-primary/10 rounded-full mb-2">
                     {{ article.category }}
                   </span>
-                  <h3 class="text-xl font-semibold text-gray-800 mb-2 hover:text-primary transition-colors cursor-pointer">
+                  <h3 class="text-xl font-semibold text-gray-800 mb-2">
                     {{ article.title }}
                   </h3>
-                  <p class="muted-copy mb-3 line-clamp-2">{{ article.summary }}</p>
-                  <div class="flex items-center justify-between text-sm text-gray-400">
-                    <span>{{ article.date }}</span>
-                    <span>{{ article.views }} 阅读</span>
-                  </div>
+                  <p class="muted-copy mb-3">{{ article.summary }}</p>
+                  <p class="text-sm text-gray-400">{{ article.date }}</p>
                 </div>
               </div>
-            </div>
+            </article>
           </div>
 
           <div class="space-y-6">
@@ -62,10 +62,10 @@
                     {{ index + 1 }}
                   </span>
                   <div>
-                    <p class="text-gray-800 text-sm font-medium hover:text-primary transition-colors cursor-pointer">
+                    <p class="text-gray-800 text-sm font-medium">
                       {{ tip.title }}
                     </p>
-                    <p class="text-gray-400 text-xs">{{ tip.views }} 阅读</p>
+                    <p class="text-gray-400 text-xs">{{ tip.hint }}</p>
                   </div>
                 </li>
               </ul>
@@ -125,7 +125,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 const activeCategory = ref('all')
 
@@ -135,63 +135,77 @@ const articles = [
     title: '纺车轮过头抛：新手第一课',
     summary: '打开线挡、压线、过头挥杆、松指出线、合挡收线。先求顺畅不乱线，再求距离。',
     category: '抛投技巧',
+    categoryId: 'cast',
     image: '/media/lure_cast_sunset.jpg',
-    date: '2026-03-01',
-    views: 5520
+    date: '2026-03-01'
   },
   {
     id: 2,
     title: '三种控饵：匀收 / 跳底 / 抽停',
     summary: '让饵「活」起来靠节奏。亮片匀收、软虫跳底停顿、米诺抽停，覆盖大多数淡水口。',
     category: '操作手法',
+    categoryId: 'retrieve',
     image: '/media/lure_underwater.jpg',
-    date: '2026-03-01',
-    views: 4890
+    date: '2026-03-01'
   },
   {
     id: 3,
     title: '先找结构，再换假饵',
     summary: '水草边、桥墩、深浅交界、进出水口。盲抛开阔水面，再好的饵也难救空军。',
     category: '标点选择',
+    categoryId: 'spot',
     image: '/media/lure_stream.jpg',
-    date: '2026-02-20',
-    views: 4150
+    date: '2026-02-20'
   },
   {
     id: 4,
     title: '水层对照：上中下怎么搜',
     summary: '亮片/米诺中上，VIB/铁板中层，铅头软虫底层。先判断鱼在哪一层，再决定换饵。',
     category: '水层控制',
+    categoryId: 'depth',
     image: '/media/lure_night.jpg',
-    date: '2026-02-18',
-    views: 3680
+    date: '2026-02-18'
   },
   {
     id: 5,
     title: '为什么不建议新手先玩水滴',
     summary: '水滴要调刹车和出线速度，新手容易炒粉。纺车练稳抛投与落点，再升级枪柄。',
     category: '抛投技巧',
+    categoryId: 'cast',
     image: '/media/lure_tackle_close.jpg',
-    date: '2026-02-12',
-    views: 6120
+    date: '2026-02-12'
   }
 ]
 
-const skillCategories = [
-  { id: 'all', name: '全部技巧', count: 56 },
-  { id: 'cast', name: '抛投技巧', count: 12 },
-  { id: 'spot', name: '标点选择', count: 8 },
-  { id: 'depth', name: '水层控制', count: 6 },
-  { id: 'retrieve', name: '操作手法', count: 15 },
-  { id: 'season', name: '季节攻略', count: 15 }
-]
+const skillCategories = computed(() => {
+  const counts = articles.reduce((acc, article) => {
+    acc[article.categoryId] = (acc[article.categoryId] || 0) + 1
+    return acc
+  }, {})
+
+  return [
+    { id: 'all', name: '全部技巧', count: articles.length },
+    { id: 'cast', name: '抛投技巧', count: counts.cast || 0 },
+    { id: 'spot', name: '标点选择', count: counts.spot || 0 },
+    { id: 'depth', name: '水层控制', count: counts.depth || 0 },
+    { id: 'retrieve', name: '操作手法', count: counts.retrieve || 0 },
+    { id: 'season', name: '季节攻略', count: counts.season || 0 }
+  ]
+})
+
+const filteredArticles = computed(() => {
+  if (activeCategory.value === 'all') {
+    return articles
+  }
+  return articles.filter((article) => article.categoryId === activeCategory.value)
+})
 
 const hotTips = [
-  { title: '新手先纺车，别急水滴', views: 8230 },
-  { title: '匀收 / 跳底 / 抽停怎么练', views: 7180 },
-  { title: 'PE 为什么要接前导', views: 5890 },
-  { title: '浑水用亮色，清水用自然色', views: 4560 },
-  { title: '早晚窗口比中午更容易口', views: 4210 }
+  { title: '新手先纺车，别急水滴', hint: '抛投基础' },
+  { title: '匀收 / 跳底 / 抽停怎么练', hint: '控饵节奏' },
+  { title: 'PE 为什么要接前导', hint: '线组搭配' },
+  { title: '浑水用亮色，清水用自然色', hint: '假饵配色' },
+  { title: '早晚窗口比中午更容易口', hint: '出钓时段' }
 ]
 
 const castSteps = [

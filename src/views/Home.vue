@@ -229,8 +229,8 @@
     <section class="section-band bg-bg">
       <div class="page-container">
         <div class="section-head">
-          <h2 class="section-title">钓获灵感</h2>
-          <router-link to="/catches" class="text-primary text-sm font-medium">全部记录 →</router-link>
+            <h2 class="section-title">场景灵感</h2>
+          <router-link to="/catches" class="text-primary text-sm font-medium">示例钓获 →</router-link>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
           <router-link
@@ -293,8 +293,8 @@ const quickNavItems = [
   { name: 'Equipment', path: '/equipment', label: '装备', emoji: '🎣' },
   { name: 'Skills', path: '/skills', label: '技巧', emoji: '📘' },
   { name: 'Fish', path: '/fish', label: '鱼种', emoji: '🐟' },
-  { name: 'Spots', path: '/spots', label: '钓点', emoji: '📍' },
-  { name: 'Catches', path: '/catches', label: '钓获', emoji: '📸' },
+  { name: 'Spots', path: '/spots', label: '标点', emoji: '📍' },
+  { name: 'Catches', path: '/catches', label: '示例', emoji: '📸' },
   { name: 'Faq', path: '/skills', label: '进阶', emoji: '🚀' }
 ]
 

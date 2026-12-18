@@ -27,7 +27,8 @@
 
     <section class="section-band bg-bg">
       <div class="page-container">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <p v-if="filteredEquipmentList.length === 0" class="text-center text-gray-500 py-12">{{ emptyCategoryHint }}</p>
+        <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div 
             v-for="item in filteredEquipmentList" 
             :key="item.id"
@@ -46,11 +47,9 @@
                   {{ tag }}
                 </span>
               </div>
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-3">
                 <span class="text-secondary font-semibold">{{ item.price }}</span>
-                <button class="primary-action">
-                  查看详情
-                </button>
+                <span class="text-xs text-gray-400">参考预算区间</span>
               </div>
             </div>
           </div>
@@ -80,12 +79,8 @@
                   {{ item }}
                 </li>
               </ul>
-              <div class="flex items-center justify-between">
-                <span class="text-2xl font-bold">{{ set.price }}</span>
-                <button class="min-h-10 px-4 py-2 bg-white text-primary rounded-lg hover:bg-white/90 transition-colors text-sm font-medium">
-                  了解更多
-                </button>
-              </div>
+              <p class="text-2xl font-bold">{{ set.price }}</p>
+              <p class="text-white/80 text-xs mt-2">配置思路仅供参考，按当地行情选购即可。</p>
             </div>
           </div>
         </div>
@@ -135,6 +130,8 @@ const categories = [
   { id: 'lure', name: '假饵' },
   { id: 'accessory', name: '配件' }
 ]
+
+const emptyCategoryHint = '该分类暂无条目，可先看「全部」。'
 
 const equipmentList = [
   {
@@ -190,6 +187,24 @@ const equipmentList = [
     categoryId: 'lure',
     price: '¥40–80',
     image: '/media/lure_stream.jpg'
+  },
+  {
+    id: 7,
+    name: '路亚钳 + 别针套装',
+    description: '剪线、开环、取钩三件套。新手别手拧别针，省力也更安全。',
+    tags: ['工具', '安全'],
+    categoryId: 'accessory',
+    price: '¥40–80',
+    image: '/media/lure_gear.jpg'
+  },
+  {
+    id: 8,
+    name: '路亚盒 + 摘钩器',
+    description: '假饵分类收纳，中鱼后快速摘钩，减少对鱼与自己的伤害。',
+    tags: ['收纳', '摘钩'],
+    categoryId: 'accessory',
+    price: '¥40–70',
+    image: '/media/lure_tackle_close.jpg'
   }
 ]
 

@@ -65,8 +65,8 @@ const navItems = [
   { name: 'Equipment', path: '/equipment', label: '装备指南' },
   { name: 'Skills', path: '/skills', label: '钓鱼技巧' },
   { name: 'Fish', path: '/fish', label: '鱼种图鉴' },
-  { name: 'Spots', path: '/spots', label: '钓点分享' },
-  { name: 'Catches', path: '/catches', label: '钓获记录' }
+  { name: 'Spots', path: '/spots', label: '钓点思路' },
+  { name: 'Catches', path: '/catches', label: '示例钓获' }
 ]
 </script>
 
