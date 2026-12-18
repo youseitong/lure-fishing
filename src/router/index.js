@@ -5,13 +5,13 @@ const routes = [
     path: '/',
     name: 'Home',
     component: () => import('../views/Home.vue'),
-    meta: { title: '首页', description: '路亚钓鱼新手入门：装备、技巧、鱼种、钓点与钓获分享' }
+    meta: { title: '首页', description: '路亚钓鱼新手入门：装备、技巧、鱼种、钓点思路与示例钓获' }
   },
   {
     path: '/equipment',
     name: 'Equipment',
     component: () => import('../views/Equipment.vue'),
-    meta: { title: '装备指南', description: '路亚竿、轮、线、假饵等新手装备选择建议' }
+    meta: { title: '装备选购', description: '路亚竿、轮、线、假饵新手选购清单，可跳转电商比价下单' }
   },
   {
     path: '/skills',
@@ -29,13 +29,13 @@ const routes = [
     path: '/spots',
     name: 'Spots',
     component: () => import('../views/Spots.vue'),
-    meta: { title: '钓点分享', description: '水库、河流、溪流等路亚钓点思路' }
+    meta: { title: '钓点思路', description: '水库、河流、溪流等路亚标点与场景思路（示例内容）' }
   },
   {
     path: '/catches',
     name: 'Catches',
     component: () => import('../views/Catches.vue'),
-    meta: { title: '钓获记录', description: '路亚钓获展示与分享' }
+    meta: { title: '示例钓获', description: '路亚场景与钓获示例，帮助理解目标鱼种与场景' }
   },
   {
     path: '/:pathMatch(.*)*',

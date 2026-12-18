@@ -2,8 +2,8 @@
   <div class="pt-16">
     <section class="page-hero">
       <div class="page-container">
-        <h1 class="text-3xl md:text-4xl font-bold mb-4">钓获记录</h1>
-        <p class="text-white/80">分享你的渔获，记录精彩瞬间</p>
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">示例钓获</h1>
+        <p class="text-white/80">场景示意与目标鱼种对照，帮助理解「什么饵、什么水」</p>
       </div>
     </section>
 
@@ -14,6 +14,7 @@
             <button 
               v-for="filter in filters" 
               :key="filter.id"
+              type="button"
               @click="activeFilter = filter.id"
               class="filter-button"
               :class="activeFilter === filter.id 
@@ -23,62 +24,50 @@
               {{ filter.name }}
             </button>
           </div>
-          <button class="min-h-10 px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors text-sm font-medium flex items-center space-x-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-            </svg>
-            <span>分享钓获</span>
-          </button>
+          <p class="text-sm text-gray-500">以下为科普示例，非用户实时投稿</p>
         </div>
       </div>
     </section>
 
     <section class="section-band bg-bg">
       <div class="page-container">
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          <div 
+        <p v-if="filteredCatches.length === 0" class="text-center text-gray-500 py-12">该筛选暂无示例，可切换其他鱼种查看。</p>
+        <div v-else class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <article 
             v-for="catchItem in filteredCatches" 
             :key="catchItem.id"
-            class="surface-card surface-card-hover overflow-hidden group cursor-pointer"
+            class="surface-card overflow-hidden group"
           >
             <div class="relative aspect-square overflow-hidden">
               <img 
                 :src="catchItem.image" 
                 :alt="catchItem.title" 
-                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" decoding="async" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div class="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                <div class="flex items-center justify-between">
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-90"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-3">
+                <div class="flex items-center justify-between gap-2">
                   <span class="text-white text-sm font-medium">{{ catchItem.title }}</span>
-                  <span class="text-white/80 text-xs">{{ catchItem.weight }}</span>
+                  <span class="text-white/80 text-xs whitespace-nowrap">{{ catchItem.weight }}</span>
                 </div>
               </div>
             </div>
             <div class="p-3">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs text-gray-500">{{ catchItem.date }}</span>
-                <div class="flex items-center space-x-1">
-                  <svg class="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                  </svg>
-                  <span class="text-xs text-gray-600">{{ catchItem.likes }}</span>
-                </div>
-              </div>
-              <p class="text-sm text-gray-700 font-medium truncate">{{ catchItem.author }}</p>
-              <p class="text-xs text-gray-400">{{ catchItem.location }}</p>
+              <p class="text-sm text-gray-700 font-medium">{{ catchItem.scene }}</p>
+              <p class="text-xs text-gray-400 mt-1">{{ catchItem.lure }} · {{ catchItem.location }}</p>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="section-band bg-white">
       <div class="page-container">
-        <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">今日热门钓获</h2>
+        <h2 class="text-2xl font-bold text-gray-800 mb-2 text-center">典型场景速览</h2>
+        <p class="text-center text-gray-500 text-sm mb-8">把「饵 + 水层 + 时段」记牢，比追排行更有用</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div 
+          <article 
             v-for="(highlight, index) in highlights" 
-            :key="index"
+            :key="highlight.title"
             class="relative rounded-lg overflow-hidden shadow-sm"
             :class="index === 0 ? 'md:col-span-2' : ''"
           >
@@ -86,62 +75,39 @@
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
               <div class="absolute bottom-0 left-0 right-0 p-6">
                 <div class="flex items-center space-x-2 mb-2">
-                  <span 
-                    class="px-3 py-1 rounded-full text-sm font-medium"
-                    :class="index === 0 ? 'bg-secondary text-white' : 'bg-white/20 text-white'"
-                  >
-                    {{ index === 0 ? 'TOP 1' : index === 1 ? 'TOP 2' : 'TOP 3' }}
+                  <span class="px-3 py-1 rounded-full text-sm font-medium bg-white/20 text-white">
+                    {{ highlight.tag }}
                   </span>
-                  <span class="text-white/80 text-sm">{{ highlight.date }}</span>
                 </div>
                 <h3 class="text-xl font-bold text-white mb-1">{{ highlight.title }}</h3>
                 <p class="text-white/80 text-sm mb-3">{{ highlight.description }}</p>
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center space-x-4 text-white/80 text-sm">
-                    <span>{{ highlight.weight }}</span>
-                    <span>{{ highlight.location }}</span>
-                  </div>
-                  <div class="flex items-center space-x-1 text-white">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
-                    </svg>
-                    <span>{{ highlight.likes }}</span>
-                  </div>
-                </div>
+                <p class="text-white/70 text-sm">{{ highlight.weight }} · {{ highlight.location }}</p>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="section-band bg-bg">
       <div class="page-container">
-        <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">钓获排行榜</h2>
+        <h2 class="text-2xl font-bold text-gray-800 mb-2 text-center">新手练级路线</h2>
+        <p class="text-center text-gray-500 text-sm mb-8">按难度循序渐进，别一上来就冲巨物</p>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div 
-            v-for="(rank, index) in rankings" 
-            :key="index"
+            v-for="(rank, index) in practicePath" 
+            :key="rank.name"
             class="surface-card p-6 text-center"
           >
             <div 
               class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center"
-              :class="index === 0 ? 'bg-secondary text-white' : index === 1 ? 'bg-gray-400 text-white' : index === 2 ? 'bg-amber-600 text-white' : 'bg-gray-100 text-gray-600'"
+              :class="index === 0 ? 'bg-secondary text-white' : index === 1 ? 'bg-primary text-white' : index === 2 ? 'bg-cyan-600 text-white' : 'bg-gray-100 text-gray-600'"
             >
               <span class="text-2xl font-bold">{{ index + 1 }}</span>
             </div>
-            <h4 class="font-semibold text-gray-800 mb-1">{{ rank.name }}</h4>
-            <p class="text-gray-400 text-sm mb-3">{{ rank.location }}</p>
-            <div class="flex justify-center space-x-4 text-sm">
-              <div>
-                <p class="text-primary font-bold">{{ rank.catches }}</p>
-                <p class="text-gray-400 text-xs">钓获数</p>
-              </div>
-              <div>
-                <p class="text-primary font-bold">{{ rank.weight }}</p>
-                <p class="text-gray-400 text-xs">总重量</p>
-              </div>
-            </div>
+            <h3 class="font-semibold text-gray-800 mb-1">{{ rank.name }}</h3>
+            <p class="text-gray-400 text-sm mb-3">{{ rank.focus }}</p>
+            <p class="text-sm text-gray-600">{{ rank.tip }}</p>
           </div>
         </div>
       </div>
@@ -166,90 +132,82 @@ const filters = [
 const catches = [
   {
     id: 1,
-    title: '巨鲈上钩',
-    weight: '5.2kg',
-    date: '2024-01-15',
-    author: '路亚小王子',
-    location: '千岛湖',
+    title: '鲈鱼追亮片',
+    weight: '示例 1–3kg 级',
+    scene: '障碍区搜索',
+    location: '湖库 / 黑坑',
+    lure: '复合亮片',
     fishType: 'bass',
-    likes: 256,
     image: '/media/lure_cast_sunset.jpg'
   },
   {
     id: 2,
-    title: '凶猛翘嘴',
-    weight: '3.8kg',
-    date: '2024-01-15',
-    author: '渔乐无穷',
-    location: '长江',
+    title: '翘嘴追米诺',
+    weight: '示例中上层',
+    scene: '清晨开阔水面',
+    location: '江河 / 湖库',
+    lure: '浮水米诺',
     fishType: 'culter',
-    likes: 189,
     image: '/media/lure_underwater.jpg'
   },
   {
     id: 3,
-    title: '桂花鱼',
-    weight: '1.5kg',
-    date: '2024-01-14',
-    author: '山野钓客',
-    location: '青龙山水库',
+    title: '鳜鱼跳底',
+    weight: '示例底层',
+    scene: '桥墩石缝',
+    location: '有结构水域',
+    lure: '铅头软虫',
     fishType: 'mandarin',
-    likes: 145,
     image: '/media/lure_tackle_close.jpg'
   },
   {
     id: 4,
-    title: '大鲶鱼',
-    weight: '8.0kg',
-    date: '2024-01-14',
-    author: '夜钓达人',
-    location: '太湖',
+    title: '夜钓鲶鱼',
+    weight: '示例底层',
+    scene: '深坑障碍',
+    location: '湖库夜钓',
+    lure: '蛙饵 / 软饵',
     fishType: 'catfish',
-    likes: 312,
     image: '/media/lure_night.jpg'
   },
   {
     id: 5,
-    title: '红尾鲌',
-    weight: '2.1kg',
-    date: '2024-01-13',
-    author: '钓鱼新手',
-    location: '天目湖',
+    title: '红尾鲌匀收',
+    weight: '示例中上层',
+    scene: '缓流搜索',
+    location: '湖库',
+    lure: '亮片',
     fishType: 'culter',
-    likes: 98,
     image: '/media/lure_catch.jpg'
   },
   {
     id: 6,
-    title: '鳡鱼上钩',
-    weight: '6.5kg',
-    date: '2024-01-13',
-    author: '路亚高手',
-    location: '鄱阳湖',
+    title: '鳡鱼远投',
+    weight: '示例高速掠食',
+    scene: '开阔追鱼群',
+    location: '大型湖库',
+    lure: '铅笔 / 铁板',
     fishType: 'other',
-    likes: 423,
     image: '/media/lure_stream.jpg'
   },
   {
     id: 7,
-    title: '黑鱼',
-    weight: '3.2kg',
-    date: '2024-01-12',
-    author: '雷强猎手',
-    location: '湿地',
+    title: '黑鱼雷强',
+    weight: '示例障碍',
+    scene: '水草区',
+    location: '湿地 / 沟渠',
+    lure: '雷蛙',
     fishType: 'other',
-    likes: 178,
     image: '/media/lure_hero.jpg'
   },
   {
     id: 8,
-    title: '马口鱼群',
-    weight: '0.5kg',
-    date: '2024-01-12',
-    author: '溪流玩家',
-    location: '小溪',
+    title: '马口微物',
+    weight: '示例入门',
+    scene: '清澈溪流',
+    location: '山涧小河',
+    lure: '小型亮片',
     fishType: 'other',
-    likes: 134,
     image: '/media/lure_gear.jpg'
   }
 ]
@@ -264,38 +222,35 @@ const filteredCatches = computed(() => {
 
 const highlights = [
   {
-    title: '8公斤鲶鱼上岸！',
-    description: '夜钓太湖，意外收获巨型鲶鱼，使用蛙饵跳底中鱼。',
-    weight: '8.0kg',
-    location: '太湖',
-    date: '2024-01-14',
-    likes: 312,
+    title: '底层夜钓思路',
+    description: '深坑、障碍、气味与慢节奏，适合理解鲶鱼一类底栖目标。',
+    weight: '底层 · 夜钓',
+    location: '湖库',
+    tag: '场景',
     image: '/media/lure_cast_sunset.jpg'
   },
   {
-    title: '千岛湖巨鲈',
-    description: '5.2公斤鲈鱼成功上岸，使用复合亮片搜索。',
-    weight: '5.2kg',
-    location: '千岛湖',
-    date: '2024-01-15',
-    likes: 256,
+    title: '湖库鲈鱼搜索',
+    description: '复合亮片全水层搜索，障碍区放慢，开阔区加速。',
+    weight: '全水层',
+    location: '湖库',
+    tag: '鲈鱼',
     image: '/media/lure_underwater.jpg'
   },
   {
-    title: '鳡鱼王者',
-    description: '6.5公斤鳡鱼，水中猎豹名不虚传！',
-    weight: '6.5kg',
-    location: '鄱阳湖',
-    date: '2024-01-13',
-    likes: 423,
+    title: '高速掠食练习',
+    description: '远投、大搜索范围，铅笔制造水花，适合理解鳡鱼一类目标。',
+    weight: '中上层',
+    location: '开阔水面',
+    tag: '进阶',
     image: '/media/lure_tackle_close.jpg'
   }
 ]
 
-const rankings = [
-  { name: '路亚小王子', location: '浙江', catches: 128, weight: '256kg' },
-  { name: '渔乐无穷', location: '江苏', catches: 96, weight: '189kg' },
-  { name: '夜钓达人', location: '安徽', catches: 85, weight: '167kg' },
-  { name: '山野钓客', location: '江西', catches: 72, weight: '134kg' }
+const practicePath = [
+  { name: '马口 / 青稍', focus: '入门手感', tip: '轻量亮片，练抛投与匀收' },
+  { name: '翘嘴 / 鲈鱼', focus: '主练目标', tip: '米诺与亮片覆盖中上层' },
+  { name: '鳜鱼', focus: '精细底层', tip: '结构点 + 跳底停顿' },
+  { name: '鲶 / 鳡', focus: '进阶挑战', tip: '夜钓或远投大搜索' }
 ]
 </script>

@@ -183,7 +183,15 @@
             </tbody>
           </table>
         </div>
-        <p class="text-xs text-gray-400 mt-3">参考公开入门文常见区间，仅作选购思路，非商品广告。</p>
+        <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p class="text-xs text-gray-400">参考公开入门文常见区间；下方可跳转电商选购（可能含推广链接）。</p>
+          <router-link
+            to="/equipment"
+            class="inline-flex min-h-10 items-center justify-center px-4 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90"
+          >
+            打开选购清单
+          </router-link>
+        </div>
       </div>
     </section>
 
@@ -229,8 +237,8 @@
     <section class="section-band bg-bg">
       <div class="page-container">
         <div class="section-head">
-          <h2 class="section-title">钓获灵感</h2>
-          <router-link to="/catches" class="text-primary text-sm font-medium">全部记录 →</router-link>
+            <h2 class="section-title">场景灵感</h2>
+          <router-link to="/catches" class="text-primary text-sm font-medium">示例钓获 →</router-link>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
           <router-link
@@ -256,7 +264,7 @@
         <h2 class="text-2xl md:text-3xl font-bold mb-3">今天先定一套能抛、能收、能中鱼的配置</h2>
         <p class="text-white/80 mb-6 max-w-xl mx-auto text-sm md:text-base">从装备页抄一份预算表，再到技巧页练过头抛和匀收，比囤一抽屉假饵更有用。</p>
         <div class="flex flex-wrap justify-center gap-3">
-          <router-link to="/equipment" class="min-h-11 px-5 py-2.5 rounded-lg bg-white text-primary font-semibold hover:bg-white/90">去装备指南</router-link>
+          <router-link to="/equipment" class="min-h-11 px-5 py-2.5 rounded-lg bg-white text-primary font-semibold hover:bg-white/90">去选购清单</router-link>
           <router-link to="/fish" class="min-h-11 px-5 py-2.5 rounded-lg bg-white/15 hover:bg-white/25 font-medium">看目标鱼种</router-link>
         </div>
       </div>
@@ -293,8 +301,8 @@ const quickNavItems = [
   { name: 'Equipment', path: '/equipment', label: '装备', emoji: '🎣' },
   { name: 'Skills', path: '/skills', label: '技巧', emoji: '📘' },
   { name: 'Fish', path: '/fish', label: '鱼种', emoji: '🐟' },
-  { name: 'Spots', path: '/spots', label: '钓点', emoji: '📍' },
-  { name: 'Catches', path: '/catches', label: '钓获', emoji: '📸' },
+  { name: 'Spots', path: '/spots', label: '标点', emoji: '📍' },
+  { name: 'Catches', path: '/catches', label: '示例', emoji: '📸' },
   { name: 'Faq', path: '/skills', label: '进阶', emoji: '🚀' }
 ]
 

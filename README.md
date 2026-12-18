@@ -1,34 +1,33 @@
-# 路亚钓鱼网站
+# 路亚钓鱼
 
-一个面向新手钓友的路亚钓鱼科普平台，专注于从装备选择、抛投技巧、标点选择到目标水层等基础知识的科普教育。
+面向新手钓友的淡水路亚科普站：装备选择、抛投与控饵、标点思路、目标鱼种与示例场景。内容为公开入门知识整理，非电商导购，也不提供用户投稿社区。
 
-## 功能特点
+## 功能
 
-- **装备指南**：鱼竿、渔轮、鱼线、假饵等装备介绍和选购建议
-- **钓鱼技巧**：抛投技巧、标点选择、目标水层控制等图文教程
-- **鱼种图鉴**：各类路亚目标鱼的详细介绍和钓法攻略
-- **钓点分享**：用户分享的钓点信息和攻略
-- **钓获记录**：钓友们的精彩渔获展示
+- **装备选购**：竿、轮、线、假饵与套装清单，可跳转京东/淘宝（支持联盟计佣）
+- **钓鱼技巧**：抛投步骤、控饵节奏、标点与水层
+- **鱼种图鉴**：常见淡水路亚目标鱼习性与钓法要点
+- **钓点思路**：用示例场景讲解结构标点（非真实用户分享）
+- **示例钓获**：场景与饵种对照，帮助理解目标与手法
+
+## 联盟导购配置
+
+1. 在京东联盟 / 淘宝联盟创建推广位，拿到 `jdUnionId` 或淘宝 `pid`。
+2. 编辑 [`src/config/affiliateConfig.js`](src/config/affiliateConfig.js) 填入上述 ID；或在 [`src/data/shopCatalog.js`](src/data/shopCatalog.js) 为每个商品填写 `buyLinks.jd` / `buyLinks.tb` 短链（推荐，佣金更稳）。
+3. 重新 `build` 并发布。未配置时按钮仍会打开关键词搜索，便于验流程，但不计佣。
 
 ## 技术栈
 
 - Vue 3 + Vite
 - Tailwind CSS 3
-- Vue Router
+- Vue Router（History 模式，部署需 SPA 回退，见 `vercel.json`）
 
 ## 快速开始
 
 ```bash
-# 安装依赖
 npm install
-
-# 启动开发服务器
 npm run dev
-
-# 构建生产版本
 npm run build
-
-# 预览生产版本
 npm run preview
 ```
 
@@ -36,35 +35,16 @@ npm run preview
 
 ```
 src/
-├── components/          # 公共组件
-│   ├── NavBar.vue      # 导航栏
-│   └── Footer.vue      # 底部
-├── views/              # 页面组件
-│   ├── Home.vue        # 首页
-│   ├── Equipment.vue   # 装备指南
-│   ├── Skills.vue      # 钓鱼技巧
-│   ├── Fish.vue        # 鱼种图鉴
-│   ├── Spots.vue       # 钓点分享
-│   └── Catches.vue     # 钓获记录
-├── router/             # 路由配置
-│   └── index.js
-├── App.vue             # 根组件
-├── main.js             # 入口文件
-└── style.css           # 全局样式
+├── components/     # NavBar、Footer
+├── views/          # 各页面
+├── router/         # 路由与页面 meta
+└── style.css       # Tailwind 与设计变量
+public/
+├── media/          # 图片与短视频
+├── robots.txt
+└── sitemap.xml
 ```
 
-## 设计风格
+## 部署说明
 
-- **主色调**：蓝色系（#1E88E5），体现水元素和户外感
-- **辅助色**：橙色（#FF9800）用于强调和引导
-- **布局**：卡片式布局，信息层级分明
-
-## 响应式支持
-
-- 桌面端：多列布局，侧边栏导航
-- 平板端：双列布局，顶部导航栏
-- 移动端：单列布局，底部导航栏
-
-## License
-
-MIT
+`npm run build` 产出 `dist/`。静态托管需将所有路径回退到 `index.html`（本仓库已提供 `vercel.json`）。也可通过 Cursor / Grok Build 的 `publish-app` 发布。
